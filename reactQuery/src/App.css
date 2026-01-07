@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+body{
+   background: #3233; 
+   min-height: 100vh;
+}
+header{
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    height: 5rem;
+    background-color: rgb(0, 0, 0);
+}
+header a{
+    color: white;
+    text-decoration: none;
+    font-size: 2rem;
+}
+
+footer{
+    position: fixed;
+    bottom: 0;
+    /* left: 35%; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 4rem;
+    width: 100%;
+    background-color: black;
+    color: white;
+}
+.container{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    width: 100%;
+    gap: 5rem;
+    margin-top: 3rem;
+}
+.container div{
+    height: 16rem;
+    width: 16rem;
+    border:  2px solid black;
+    padding: 7px;
+}
+.tanButtoon{
+    position: absolute;
+    right: 0;
+    margin-top: 20px;
+    width: 7rem;
+    margin-right: 4rem;
+    top: 0;
+    border: none;
+    outline: none;
+    border-radius: 7px;
+    padding: 5px;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+.tanButtoon:hover{
+    background-color: red;
+    color: black;
+    font-weight: 700;
+}
+.buttons{
+    display: flex;  
+    position: absolute;
+    bottom: 10%;
+    transform: translate(-50%,-50%);
+    left: 50%;
+    gap: 2rem;
+}
+.nextBtn{
+  padding:  8px 9px ;
+  width: 10rem;
+  font-weight: 600;
+  letter-spacing: 0.31rem;
+  border: none;
+  outline: none;
+  background-color: rgb(25, 200, 25);
+  border-radius: 7px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.prevBtn{
+  cursor: pointer;
+  padding:  8px 9px ;
+  width: 10rem;
+  font-weight: 600;
+  letter-spacing: 0.31rem;
+  border: none;
+  outline: none;
+  background-color: rgb(177, 35, 30);
+  border-radius: 7px;
+  font-size: 1.2rem;
+}
+
+@media screen and (max-width: 768px) {
+    .container{
+        grid-template-columns: repeat(2,1fr);
+    }
+    header a{
+        font-size: 1.5rem;
+    }
+    button{
+        width: 5rem;
+        margin-right: 2rem;
+    }
+    
+}
+/* mobile responsive */
+ @media screen and (max-width: 480px) {
+    .container{
+        grid-template-columns: 1fr;
+    }
+    header a{
+        font-size: 1.2rem;
+    }
+    button{
+        width: 4rem;
+        margin-right: 1rem;
+    }
+    
+ }
+
+ .loading{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 10rem;
+    height: 10rem;
+    border-top: 6px solid #333; 
+    border-radius: 50%;
+    animation: animate 2s linear infinite;
+ }
+@keyframes animate {
+    0%{
+        transform: translate(-50%,-50%) rotate(0deg);
+    }
+    100%{
+        transform: translate(-50%,-50%) rotate(360deg);
+    }       
+}
