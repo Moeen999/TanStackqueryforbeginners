@@ -24,7 +24,7 @@ export const IndividualCard = () => {
   return(
     <> 
     {/* yahan pr jo data ayta hai us ky liay ham 
-    dubara sy map nahi chalaingy bal k direct deata ko acces kr laingy */}
+    dubara sy map nahi chalaingy bal k direct data ko acces kr laingy */}
         <h3>{data.id}</h3>
         <h3>{data.title}</h3>
         <h3>{data.body}</h3>

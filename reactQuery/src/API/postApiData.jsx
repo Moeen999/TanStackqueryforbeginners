@@ -6,7 +6,8 @@ const api = axios.create({
 
 export const FetchData = async (updatedPages) => {
   try {
-    const res = await api.get(`/posts?_start=${updatedPages}&_limit=3`);
+    const res = await api.get(`/posts?start=${updatedPages}&_limit=3`);
+    console.log(res);
     return res.status === 200 ? res.data : [];
   } catch (error) {
     console.log(error.message);
