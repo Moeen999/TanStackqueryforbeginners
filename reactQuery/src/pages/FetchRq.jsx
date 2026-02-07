@@ -2,7 +2,7 @@ import {
   keepPreviousData,
   useMutation,
   useQuery,
-  useQueryClient, 
+  useQueryClient,
 } from "@tanstack/react-query";
 import { deletePost, FetchData, updatePost } from "../API/postApiData";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
@@ -42,8 +42,8 @@ export const FetchRq = () => {
 
   //!useMutation Hook
   const testMutation = useMutation({
-    // mutationFn: (id) => deletePost(id),
-    mutationFn: (id) => updatePost(id),
+    mutationFn: (id) => deletePost(id),
+    // mutationFn: (id) => updatePost(id),
     // below is for deleting the post from the cache
 
     // onSuccess: (data, id) => {
@@ -57,7 +57,6 @@ export const FetchRq = () => {
     // pehla parameter hamesha data hota hai jo mutationFn se return hota hai
     // aur doosra wo id hai jispr click hoga to koi na koi kaam hoga
     onSuccess: (postsData, postsId) => {
-      console.log(postsData, postsId);
       // ?update the post in the cache
       // ?note: postsdata k andar sara 100 posts ka data hoga
       // ?and postsId is the id of the post which we want to update
@@ -84,22 +83,31 @@ export const FetchRq = () => {
   if (isError) return <h1>{`${error.message}`}</h1>;
 
   return (
-    <>
+    <div>
       <h1>Hi FetchRQ</h1>
       <ul className="container">
         {data?.slice(0, 20).map((currPost) => {
           const { id, title, body } = currPost;
           return (
-            <li key={currPost.id}>
+            <li
+              key={currPost.id}
+              className="border border-orange-400 md:p-4 rounded-md"
+            >
               <NavLink to={`/fetchrq/${id}`}>
                 <h3>{id}</h3>
                 <h3>{title}</h3>
                 <h3>{body}</h3>
               </NavLink>
-              <button onClick={() => testMutation.mutate(id)}>
+              <button
+                onClick={() => testMutation.mutate(id)}
+                className="border border-red-500 p-2 "
+              >
                 Delete Post
               </button>
-              <button onClick={() => testMutation.mutate(id)}>
+              <button
+                onClick={() => testMutation.mutate(id)}
+                className="border border-green-500 p-2 "
+              >
                 Update Post
               </button>
             </li>
@@ -123,6 +131,6 @@ export const FetchRq = () => {
           Next
         </button>
       </div>
-    </>
+    </div>
   );
 };
